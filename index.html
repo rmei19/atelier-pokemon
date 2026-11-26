@@ -13,6 +13,7 @@ main{max-width:1250px;margin:auto;padding:16px}.tabs{display:flex;flex-wrap:wrap
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.poke{background:white;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;cursor:pointer;min-width:0}.poke img{width:100%;height:150px;object-fit:contain}.poke strong{display:block}.muted{color:#64748b;font-size:.9rem}.status{padding:10px 0}.deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.deck{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.deck h3{margin-top:0}.card-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mini{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:.8rem}.mini img{width:100%;height:130px;object-fit:contain}.rules{background:white;padding:18px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.rules h3{margin-top:0}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:20px;overflow:auto}.modal.open{display:block}.modalbox{max-width:1000px;margin:20px auto;background:white;border-radius:14px;padding:18px}.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.cards-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.cards-results img{width:100%;height:230px;object-fit:contain}.cardresult{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.print-only{display:none}
 @media(max-width:600px){main{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poke img{height:125px}.card-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;align-items:center;justify-content:center;gap:10px;padding:10px}.lightbox.open{display:flex}.lightbox figure{margin:0;text-align:center;color:#fff}.lightbox img{max-height:84vh;max-width:78vw;object-fit:contain;border-radius:10px}.lightbox .btn{flex:none}#lbClose{position:fixed;top:10px;right:10px}img.zoomable{cursor:zoom-in}.emini img{display:block;margin:0 auto 6px;height:96px;width:auto;max-width:100%;object-fit:contain}.emini .noimg{height:96px;display:grid;place-items:center;margin-bottom:6px}.emini b{display:block;min-height:2.6em}.eslot>div:first-child{min-height:2.7em;display:flex;align-items:center;justify-content:center}.deck h4{margin:12px 0 4px}.tiny{padding:3px 8px;font-size:.82rem}.mini .tiny{margin-top:4px}.energy-box{margin-top:18px;background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.energy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}.eslot{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.eslot img{display:block;margin:4px auto;width:74px;aspect-ratio:63/88;object-fit:contain}.qty{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px 0}.qty input{width:54px;text-align:center}.pick{display:flex;gap:8px;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;max-width:330px}.pick input{margin-top:4px}.counter{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.95rem}.counter.ok{background:#dff5e3;color:#1b6b2f}.counter.ko{background:#fde8e8;color:#9b1c1c}.warn{background:#fde8e8;border:1px solid #f3b4b4;border-radius:8px;padding:8px 10px;color:#7a1414}.btn:disabled{opacity:.45;cursor:not-allowed}.recap{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.recap h3{margin-top:0}#printArea{display:none}.rules.house{border:2px solid #d97706;background:#fffaf0}.rules.sheet h2{font-size:1.5rem}.rules.sheet li{margin:.5em 0}
+#customForm label{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0}.pickrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 @media print{
  @page{size:A4 portrait;margin:7mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -50,6 +51,12 @@ main{max-width:1250px;margin:auto;padding:16px}.tabs{display:flex;flex-wrap:wrap
 <div class="note">Pour tester tout de suite : chaque deck est composé de cartes Pokémon originales du catalogue (image vérifiée), sans cartes Dresseur : 24 cartes à imprimer pour un petit deck de 30 cartes, 48 pour un grand deck de 60 cartes. Chaque deck inclut ses Énergies conseillées, et tu peux régler la quantité de chaque carte avant d'imprimer. La section « Cartes Énergie supplémentaires » sous les decks sert à en imprimer en plus. Clique sur une carte pour l'agrandir. Pour jouer sans frustration, commence par les niveaux 1 à 3 : ce sont des decks d'un seul type avec des Pokémon incolores, qui se jouent avec n'importe quelle Énergie. Les decks « Découverte » sont de simples sélections thématiques, non équilibrées. Une carte imprimée depuis une image en ligne reste un proxy, pas une carte officielle. Les règles ci-dessous sont volontairement simplifiées et ne reproduisent pas toutes les règles du JCC officiel. Un deck ne peut être imprimé que lorsque toutes ses cartes sont prêtes.</div>
 <p class="no-print"><b>1. Choisis le niveau</b> :</p>
 <div id="sizePick" class="toolbar no-print"></div>
+<div id="customForm" class="energy-box no-print" style="display:none">
+<h3>Créer un deck sur mesure</h3>
+<p class="muted">Choisis la couleur et le nombre de cartes : l'appli compose un deck mono-type avec des Pokémon incolores, qui se jouent avec n'importe quelle Énergie.</p>
+<div class="toolbar"><label>Couleur <select id="cType"></select></label><label>Nombre de cartes <input id="cN" type="number" min="6" max="60" value="30" style="width:70px"></label><label>Énergies <select id="cMode"><option value="deck">dans le deck (environ ⅓)</option><option value="reserve">en réserve, à côté du deck</option></select></label><label>Pokémon <select id="cStyle"><option value="base">de base seulement (simple)</option><option value="evo">avec évolutions</option></select></label><button class="btn primary" id="cAdd">Créer ce deck</button></div>
+<div id="cInfo" class="status"></div>
+</div>
 <p class="no-print"><b>2. Choisis les decks à préparer</b> (par défaut : Feu et Eau, pour une partie à deux) :</p>
 <div id="deckPick" class="toolbar no-print"></div>
 <div class="toolbar no-print"><button class="btn primary" id="buildDecks">3. Charger les cartes et préparer les decks choisis</button><button class="btn" id="printDecks" disabled>Imprimer les decks (A4)</button></div>
@@ -105,6 +112,7 @@ main{max-width:1250px;margin:auto;padding:16px}.tabs{display:flex;flex-wrap:wrap
 <p>20 Pokémon (avec leurs évolutions) + 10 Énergies du même type, mélangés dans le deck.</p>
 <ol><li>Pioche <b>5 cartes</b>. Pose un Pokémon de base face cachée (Actif) et jusqu'à 3 sur le Banc. Pas de Pokémon de base ? Montre ta main, remélange et repioche 5 cartes.</li><li>Pile ou face pour commencer. Celui qui commence n'attaque pas à son premier tour.</li><li>Ton tour : <b>piocher</b> ; <b>1 Énergie</b> au maximum à attacher ; poser des Pokémon de base sur le Banc ; <b>évoluer</b> (pas le tour de la pose, ni au tout premier tour de la partie) ; <b>retraite</b> 1 fois (défausse le nombre d'Énergies indiqué) ; <b>attaquer</b> (fin du tour).</li><li>Les attaques utilisent les dégâts et les Énergies écrits sur la carte. Une Énergie « incolore » (rond gris) peut être payée avec n'importe quelle Énergie.</li><li>K.O. = 1 point. Le premier à <b>3 points</b> gagne. Si tu ne peux plus piocher au début de ton tour, tu perds.</li></ol>
 <p>Astuce : une évolution reste en main tant que son Pokémon de base n'est pas en jeu. Pose les Pokémon de base en premier.</p>
+<p>Énergie Double Incolore (carte spéciale avec des étoiles) : une seule carte attachée compte pour 2 Énergies incolores.</p>
 </div>
 <div class="rules sheet" data-fmt="30">
 <h2>5. Aide-mémoire 30 cartes (1 page A4)</h2>
@@ -121,7 +129,7 @@ main{max-width:1250px;margin:auto;padding:16px}.tabs{display:flex;flex-wrap:wrap
 <h3>Ton tour</h3>
 <ol><li><b>Piocher</b> une carte (si tu ne peux plus piocher au début de ton tour, tu perds).</li><li><b>Actions</b>, dans l'ordre que tu veux : poser des Pokémon de base sur le Banc (5 au maximum) ; <b>attacher 1 seule Énergie</b> de ta main à l'un de tes Pokémon ; <b>faire évoluer</b> un Pokémon (jamais le tour où il a été posé, ni au tout premier tour de la partie) ; <b>battre en retraite</b> une fois par tour en défaussant des Énergies du Pokémon Actif (selon son coût de retraite), puis choisir un Pokémon du Banc.</li><li><b>Attaquer</b> avec le Pokémon Actif : cela termine ton tour. Le joueur qui commence ne peut pas attaquer à son premier tour.</li></ol>
 <h3>Attaques, dégâts, K.O. et Récompenses</h3>
-<ul><li>Pour attaquer, le Pokémon doit avoir les Énergies demandées par l'attaque.</li><li>Les dégâts sont ceux écrits sur la carte. <b>Faiblesse</b> (en bas de la carte) : dégâts doublés si le type correspond. <b>Résistance</b> : dégâts réduits du nombre indiqué sur la carte. Les dégâts se comptent avec des jetons (1 jeton = 10 dégâts).</li><li><b>K.O.</b> : quand les dégâts atteignent ou dépassent les PV. Le Pokémon K.O. et ses cartes attachées sont défaussés.</li><li>Le joueur qui fait le K.O. prend <b>1 carte Récompense</b> — <b>2 cartes</b> si c'est un <b>Pokémon-ex</b>. Si une carte indique un autre nombre de Récompenses, suis la carte.</li><li>Le joueur dont le Pokémon Actif est K.O. en choisit un nouveau sur son Banc. S'il n'en a plus, il perd.</li><li><b>Endormi</b> et <b>Paralysé</b> : le Pokémon ne peut ni attaquer ni battre en retraite. Au début, on ignore les autres états spéciaux (Brûlé, Empoisonné, Confus) et les effets écrits sur les cartes qu'on ne comprend pas encore.</li></ul>
+<ul><li>Pour attaquer, le Pokémon doit avoir les Énergies demandées par l'attaque. L'Énergie Double Incolore compte pour 2 Énergies incolores.</li><li>Les dégâts sont ceux écrits sur la carte. <b>Faiblesse</b> (en bas de la carte) : dégâts doublés si le type correspond. <b>Résistance</b> : dégâts réduits du nombre indiqué sur la carte. Les dégâts se comptent avec des jetons (1 jeton = 10 dégâts).</li><li><b>K.O.</b> : quand les dégâts atteignent ou dépassent les PV. Le Pokémon K.O. et ses cartes attachées sont défaussés.</li><li>Le joueur qui fait le K.O. prend <b>1 carte Récompense</b> — <b>2 cartes</b> si c'est un <b>Pokémon-ex</b>. Si une carte indique un autre nombre de Récompenses, suis la carte.</li><li>Le joueur dont le Pokémon Actif est K.O. en choisit un nouveau sur son Banc. S'il n'en a plus, il perd.</li><li><b>Endormi</b> et <b>Paralysé</b> : le Pokémon ne peut ni attaquer ni battre en retraite. Au début, on ignore les autres états spéciaux (Brûlé, Empoisonné, Confus) et les effets écrits sur les cartes qu'on ne comprend pas encore.</li></ul>
 <h3>Comment gagner</h3>
 <ul><li>Tu prends ta <b>6e carte Récompense</b>, ou</li><li>ton adversaire n'a <b>plus aucun Pokémon</b> en jeu, ou</li><li>ton adversaire <b>ne peut plus piocher</b> au début de son tour.</li></ul>
 </div>
@@ -277,20 +285,35 @@ function typedDeck(type,lv){
   parts:[{names:nm,ex:false,type,energy:Array(L.energy).fill(type),pool}]};
 }
 const TYPED_DEFS=['k','m','c'].flatMap(lv=>Object.keys(TYPE_DATA).map(t=>typedDeck(t,lv)));
-const ALL_DEFS=[...TYPED_DEFS,...SMALL_DEFS,...BIG_DEFS];
+const BASE_DEFS=[...TYPED_DEFS,...SMALL_DEFS,...BIG_DEFS];
+let ALL_DEFS=BASE_DEFS,lastCustomId=null,customParams=[];
+/* Decks sur mesure : couleur + nombre de cartes (6 à 60) ; Énergies ≈ ⅓ du deck, ou 12 en réserve à côté du deck. */
+function validCustom(p){return !!p&&typeof p.id==='string'&&!!TYPE_DATA[p.type]&&Number.isFinite(+p.n)&&+p.n>=6&&+p.n<=60&&(p.mode==='deck'||p.mode==='reserve')&&(p.style==='base'||p.style==='evo')}
+try{const s=JSON.parse(localStorage.getItem('atelierPokemonCustom')||'[]');if(Array.isArray(s))customParams=s.filter(validCustom).slice(0,20)}catch(e){}
+function saveCustom(){try{localStorage.setItem('atelierPokemonCustom',JSON.stringify(customParams))}catch(e){}}
+function customDef(p){
+ const T=TYPE_DATA[p.type],n=Math.floor(+p.n),reserve=p.mode==='reserve';
+ const src=[...new Set(p.style==='base'?[...T.basics,...C_KID]:[...T.lines,...T.more,...C_TOP])];
+ const E=reserve?12:Math.max(1,Math.round(n/3)),want=reserve?n:n-E,P=Math.min(want,src.length),nm=src.slice(0,P);
+ const pool=[...new Set([...src,...T.basics,...T.lines,...T.more,...C_KID,...C_TOP])].filter(x=>!nm.includes(x));
+ return {key:'g-'+p.id,group:'g',custom:p.id,emoji:T.emoji,title:`Deck ${T.label} sur mesure — ${reserve?P+' cartes + réserve':(P+E)+' cartes'}`,desc:`${P} Pokémon ${p.style==='base'?'de base':'avec évolutions'} ${T.label.toLowerCase()} et incolores + ${E} Énergies ${reserve?'en réserve':'dans le deck'}`,size:reserve?P:P+E,reserve,on:p.id===lastCustomId,limited:P<want,parts:[{names:nm,ex:false,type:p.type,energy:Array(E).fill(p.type),pool}]};
+}
+function refreshDefs(){ALL_DEFS=[...BASE_DEFS,...customParams.map(customDef)]}
+refreshDefs();
 function pkey(pid,pt){return pid+(pt&&pt.ex?'x':'')+(pt&&pt.type?'@'+pt.type:'')}
 const PRIMARY=new Set(DECK_DEFS.filter(d=>!d.ex).flatMap(d=>d.names));
 const RESERVE_TOP=['M. Mime','Grodoudou','Dodrio','Doduo','Canarticho','Flagadoss','Ramoloss','Krabby','Krabboss','Tentacool','Tentacruel','Otaria','Lamantine','Poissoroy','Poissirène','Kokiyas','Crustabri','Ptitard','Têtarte','Tartard','Noeunoeuf','Noadkoko','Chétiflor','Boustiflor','Empiflor','Mélodelfe','Saquedeneu','Snubbull','Granbull','Queulorior','Zarbi'];
 /* Remplaçants : uniquement des Pokémon absents de toutes les listes de decks classiques (jamais de doublon entre ces decks). */
 const RESERVE=[...new Set([...RESERVE_TOP,...names])].filter(n=>!PRIMARY.has(n));
 const ENERGY_TYPES={feu:['feu'],eau:['eau'],plante:['plante'],electrique:['electrique','foudre'],psy:['psy','psychique'],combat:['combat','lutte'],obscurite:['obscurite','tenebres'],metal:['metal','acier']};
-const ENERGY_LABEL={feu:'Feu',eau:'Eau',plante:'Plante',electrique:'Électrique',psy:'Psy',combat:'Combat',obscurite:'Obscurité',metal:'Métal'};
-const ENERGY_ORDER=['feu','eau','plante','electrique','psy','combat','obscurite','metal'];
+const ENERGY_LABEL={feu:'Feu',eau:'Eau',plante:'Plante',electrique:'Électrique',psy:'Psy',combat:'Combat',obscurite:'Obscurité',metal:'Métal',incolore:'Double Incolore'};
+const ENERGY_ORDER=['feu','eau','plante','electrique','psy','combat','obscurite','metal','incolore'];
 let cardIndex=null,energyIndex=new Map();
 const energyOk=new Map(),energyBad=new Set();
 /* Énergie de base uniquement : « Énergie <type> » (éventuellement « de base »). Les Énergies spéciales sont exclues. */
 function energyTypeOf(w){
  if(!w.startsWith('energie '))return null;
+ if(w.slice(8).trim()==='double incolore')return 'incolore'; /* seule Énergie spéciale acceptée : la classique à étoiles */
  const typ=w.slice(8).split(' ').filter(t=>t&&!['de','base','basique'].includes(t));
  if(typ.length!==1)return null;
  for(const k of Object.keys(ENERGY_TYPES))if(ENERGY_TYPES[k].includes(typ[0]))return k;
@@ -424,7 +447,7 @@ async function validateEnergy(c,type){
   const d=await getJSON(API+'/cards/'+encodeURIComponent(c.id),10000);
   if(!d||typeof d!=='object'||d.id!==c.id)return null;
   if(d.category&&normW(d.category)!=='energie')return null;
-  if(d.energyType&&/spec/.test(normW(d.energyType)))return null;
+  if(d.energyType&&/spec/.test(normW(d.energyType))&&type!=='incolore')return null;
  }catch(e){/* fiche indisponible : on garde le contrôle strict du nom */}
  return {id:c.id,name:c.name,image:url,set:c.set?.name||'',energyType:type};
 }
@@ -493,11 +516,22 @@ async function buildDecks(){
 }
 function renderPick(){
  const g=document.querySelector('#sizePick input:checked')?.value||'k';
- $('deckPick').innerHTML=ALL_DEFS.filter(d=>d.group===g).map(d=>`<label class="pick"><input type="checkbox" value="${d.key}"${d.on?' checked':''}><span><b>${d.emoji} ${esc(d.title)}</b><br><span class="muted">${esc(d.desc)}</span></span></label>`).join('');
+ $('customForm').style.display=g==='g'?'block':'none';
+ $('deckPick').innerHTML=ALL_DEFS.filter(d=>d.group===g).map(d=>`<div class="pickrow"><label class="pick"><input type="checkbox" value="${d.key}"${d.on?' checked':''}><span><b>${d.emoji} ${esc(d.title)}</b><br><span class="muted">${esc(d.desc)}</span></span></label>${d.custom?`<button class="btn tiny" data-delcustom="${esc(d.custom)}">Supprimer</button>`:''}</div>`).join('')||(g==='g'?'<span class="muted">Aucun deck sur mesure pour l\'instant : crée-en un avec le formulaire ci-dessus.</span>':'');
+ document.querySelectorAll('#deckPick [data-delcustom]').forEach(b=>b.onclick=()=>{customParams=customParams.filter(p=>p.id!==b.dataset.delcustom);saveCustom();refreshDefs();renderPick()});
 }
-const LEVEL_RADIOS=[['k','Niveau 1 · Enfant (dès 5 ans)','24 Pokémon de base, mono-type, sans évolution + réserve d\'Énergies · règle « Réserve d\'Énergie »',true],['m','Niveau 2 · Débutant','30 cartes mono-type : 20 Pokémon avec évolutions + 10 Énergies'],['c','Niveau 3 · Confirmé','60 cartes mono-type : 40 Pokémon + 20 Énergies · règles avancées'],['t30','Découverte · petits decks thématiques','30 cartes variées (24 Pokémon + 6 Énergies) · non équilibrés'],['t60','Découverte · grands decks thématiques','60 cartes (2 thèmes) · non équilibrés']];
+const LEVEL_RADIOS=[['k','Niveau 1 · Enfant (dès 5 ans)','24 Pokémon de base, mono-type, sans évolution + réserve d\'Énergies · règle « Réserve d\'Énergie »',true],['m','Niveau 2 · Débutant','30 cartes mono-type : 20 Pokémon avec évolutions + 10 Énergies'],['c','Niveau 3 · Confirmé','60 cartes mono-type : 40 Pokémon + 20 Énergies · règles avancées'],['g','Sur mesure · couleur et nombre de cartes','Choisis le type (Feu, Eau…) et la taille de ton deck, de 6 à 60 cartes'],['t30','Découverte · petits decks thématiques','30 cartes variées (24 Pokémon + 6 Énergies) · non équilibrés'],['t60','Découverte · grands decks thématiques','60 cartes (2 thèmes) · non équilibrés']];
 $('sizePick').innerHTML=LEVEL_RADIOS.map(([v,t,d,on])=>`<label class="pick"><input type="radio" name="decksize" value="${v}"${on?' checked':''}><span><b>${t}</b><br><span class="muted">${d}</span></span></label>`).join('');
 $('sizePick').onchange=renderPick;
+$('cType').innerHTML=Object.keys(TYPE_DATA).map(k=>`<option value="${k}">${TYPE_DATA[k].emoji} ${TYPE_DATA[k].label}</option>`).join('');
+$('cAdd').onclick=()=>{
+ const n=Math.floor(Number($('cN').value));
+ if(!Number.isFinite(n)||n<6||n>60){$('cInfo').textContent='Choisis un nombre de cartes entre 6 et 60.';return}
+ const p={id:'u'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36),type:$('cType').value,n,mode:$('cMode').value,style:$('cStyle').value};
+ customParams.push(p);saveCustom();lastCustomId=p.id;refreshDefs();renderPick();
+ const d=ALL_DEFS.find(x=>x.custom===p.id),pt=d.parts[0];
+ $('cInfo').textContent=`Deck créé : ${pt.names.length} Pokémon + ${pt.energy.length} Énergies ${p.mode==='reserve'?'(en réserve, à côté du deck)':'(dans le deck)'}${d.limited?' — limité par le nombre de Pokémon disponibles dans cette couleur':''}. Il est coché ci-dessous : clique sur « 3. Charger les cartes et préparer les decks choisis ».`;
+};
 renderPick();
 $('buildDecks').onclick=buildDecks;
 function updateButtons(){
@@ -522,13 +556,16 @@ function renderDecks(){
   const n=deckCount(d),ok=isReady(d),tot=deckPrintCards(d).length,pq=deckPokeQty(d),eq=tot-pq,miss=deckMissingEnergy(d);
   const pokes=d.slots.map(s=>`<div class="mini"><img class="zoomable" src="${esc(s.image)}" alt="${esc(s.name)}" data-d="${i}" data-id="${esc(s.id)}"><b>${esc(s.name)}</b>${qtyCtl('dq',i+'|'+s.id,s.qty,s.name)}<button class="btn tiny no-print" data-variant="${i}|${esc(s.id)}">Variante</button><button class="btn tiny no-print" data-tosheet="${i}|${esc(s.id)}">+ planche</button></div>`).join('');
   const ens=(d.energies||[]).map(e=>{const st=energyState[e.type],c=st&&st.card;return `<div class="mini emini">${c?`<img class="zoomable" src="${esc(c.image)}" alt="${esc(c.name)}">`:'<div class="muted noimg">Carte non chargée</div>'}<b>Énergie ${ENERGY_LABEL[e.type]}</b>${qtyCtl('eq',i+'|'+e.type,e.qty,'Énergie '+ENERGY_LABEL[e.type])}<button class="btn tiny no-print" data-eqvariant="${e.type}"${c?'':' disabled'}>Variante</button></div>`}).join('');
-  return `<div class="deck"><h3>${d.emoji||''} ${esc(d.title)} — ${d.reserve?d.pokeTarget+' cartes + réserve':d.size+' cartes'}</h3><p>${d.pokeTarget} cartes Pokémon, plus ${d.energyTotal} Énergies conseillées ${d.reserve?'(<b>réserve</b> à poser à côté du deck, pas dedans)':'(à mélanger dans le deck)'} : <b>${esc(planText(d.energyPlan))}</b>. Ajuste les quantités à imprimer avec − et +.</p><p><span class="counter ${ok?'ok':'ko'}">${n}/${d.pokeTarget} cartes Pokémon prêtes</span> <span class="counter ok">${tot} carte(s) à imprimer (${pq} Pokémon + ${eq} Énergies) · ${Math.ceil(tot/PER_PAGE)} page(s)</span></p><p><button class="btn primary no-print" data-print="${i}"${ok&&tot>0?'':' disabled'}>Imprimer ce deck</button></p>${ok?'':`<p class="warn">Deck incomplet : il manque ${d.pokeTarget-n} carte(s) Pokémon. Le catalogue n'a pas fourni assez de cartes françaises dont l'image a pu être vérifiée. L'impression de ce deck est désactivée.</p>`}${d.replaced.length?`<p class="muted">Pokémon prévus sans carte valide (remplacés si possible) : ${esc(d.replaced.join(', '))}</p>`:''}${miss.length?`<p class="muted">Énergie ${esc(miss.map(e=>ENERGY_LABEL[e.type]).join(', '))} : carte non chargée, donc non imprimée (voir « Cartes Énergie supplémentaires » plus bas).</p>`:''}<h4>Cartes Pokémon</h4><div class="card-list">${pokes}</div><h4>${d.reserve?'Réserve d\'Énergies':'Énergies du deck'}</h4><div class="card-list">${ens}</div></div>`;
+  const freeE=ENERGY_ORDER.filter(t=>!(d.energies||[]).some(e=>e.type===t));
+  const addE=freeE.length?`<p class="no-print"><select data-eadd="${i}" aria-label="Type d'Énergie à ajouter">${freeE.map(t=>`<option value="${t}">Énergie ${ENERGY_LABEL[t]}</option>`).join('')}</select> <button class="btn tiny" data-eaddbtn="${i}">Ajouter au deck</button></p>`:'';
+  return `<div class="deck"><h3>${d.emoji||''} ${esc(d.title)} — ${d.reserve?d.pokeTarget+' cartes + réserve':d.size+' cartes'}</h3><p>${d.pokeTarget} cartes Pokémon, plus ${d.energyTotal} Énergies conseillées ${d.reserve?'(<b>réserve</b> à poser à côté du deck, pas dedans)':'(à mélanger dans le deck)'} : <b>${esc(planText(d.energyPlan))}</b>. Ajuste les quantités à imprimer avec − et +.</p><p><span class="counter ${ok?'ok':'ko'}">${n}/${d.pokeTarget} cartes Pokémon prêtes</span> <span class="counter ok">${tot} carte(s) à imprimer (${pq} Pokémon + ${eq} Énergies) · ${Math.ceil(tot/PER_PAGE)} page(s)</span></p><p><button class="btn primary no-print" data-print="${i}"${ok&&tot>0?'':' disabled'}>Imprimer ce deck</button></p>${ok?'':`<p class="warn">Deck incomplet : il manque ${d.pokeTarget-n} carte(s) Pokémon. Le catalogue n'a pas fourni assez de cartes françaises dont l'image a pu être vérifiée. L'impression de ce deck est désactivée.</p>`}${d.replaced.length?`<p class="muted">Pokémon prévus sans carte valide (remplacés si possible) : ${esc(d.replaced.join(', '))}</p>`:''}${miss.length?`<p class="muted">Énergie ${esc(miss.map(e=>ENERGY_LABEL[e.type]).join(', '))} : carte non chargée, donc non imprimée (voir « Cartes Énergie supplémentaires » plus bas).</p>`:''}<h4>Cartes Pokémon</h4><div class="card-list">${pokes}</div><h4>${d.reserve?'Réserve d\'Énergies':'Énergies du deck'}</h4><div class="card-list">${ens}</div>${addE}</div>`;
  }).join('');
  const D=document;
  D.querySelectorAll('#decks [data-dq]').forEach(b=>b.onclick=()=>{const [di,id,dl]=b.dataset.dq.split('|');const c=decks[+di]&&decks[+di].slots.find(s=>s.id===id);if(c){c.qty=clampQ(c.qty+(+dl));renderDecks()}});
  D.querySelectorAll('#decks [data-dqin]').forEach(x=>x.onchange=()=>{const [di,id]=x.dataset.dqin.split('|');const c=decks[+di]&&decks[+di].slots.find(s=>s.id===id);if(c){c.qty=clampQ(x.value);renderDecks()}});
  D.querySelectorAll('#decks [data-eq]').forEach(b=>b.onclick=()=>{const [di,ty,dl]=b.dataset.eq.split('|');const e=decks[+di]&&decks[+di].energies.find(x=>x.type===ty);if(e){e.qty=clampQ(e.qty+(+dl));renderDecks()}});
  D.querySelectorAll('#decks [data-eqin]').forEach(x=>x.onchange=()=>{const [di,ty]=x.dataset.eqin.split('|');const e=decks[+di]&&decks[+di].energies.find(z=>z.type===ty);if(e){e.qty=clampQ(x.value);renderDecks()}});
+ D.querySelectorAll('#decks [data-eaddbtn]').forEach(b=>b.onclick=()=>{const di=+b.dataset.eaddbtn,sel=D.querySelector(`#decks [data-eadd="${di}"]`),ty=sel&&sel.value,d=decks[di];if(d&&ty&&!d.energies.some(e=>e.type===ty)){d.energies.push({type:ty,qty:1});renderDecks()}});
  D.querySelectorAll('#decks [data-eqvariant]').forEach(b=>b.onclick=()=>pickEnergyVariant(b.dataset.eqvariant));
  D.querySelectorAll('#decks [data-print]').forEach(b=>b.onclick=()=>showRecap({decks:[+b.dataset.print]}));
  D.querySelectorAll('#decks [data-tosheet]').forEach(b=>b.onclick=()=>{const [di,id]=b.dataset.tosheet.split('|');const c=decks[+di]&&decks[+di].slots.find(s=>s.id===id);if(c)addToSheet(c)});
